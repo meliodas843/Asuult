@@ -134,16 +134,6 @@
       line-height: 1.5;
     }
 
-    .sent {
-      margin-top: 18px;
-      background: #fff0f6;
-      color: #d91b63;
-      padding: 12px 18px;
-      border-radius: 18px;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
     @keyframes pop {
       from { transform: scale(0.8); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
@@ -213,89 +203,78 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    emailjs.init({
+      publicKey: "PTH8cM57Au93ULNgA"
+    });
 
-<script>
-  emailjs.init({
-    publicKey: "PTH8cM57Au93ULNgA"
-  });
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const questionBox = document.getElementById("questionBox");
+    const resultBox = document.getElementById("resultBox");
+    const card = document.getElementById("card");
 
-  const noBtn = document.getElementById("noBtn");
-  const yesBtn = document.getElementById("yesBtn");
-  const questionBox = document.getElementById("questionBox");
-  const resultBox = document.getElementById("resultBox");
-  const card = document.getElementById("card");
-  const sentStatus = document.getElementById("sentStatus");
+    let alreadySent = false;
 
-  let alreadySent = false;
+    function moveNoButton() {
+      const cardRect = card.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
 
-  function moveNoButton() {
-    const cardRect = card.getBoundingClientRect();
-    const btnRect = noBtn.getBoundingClientRect();
+      const maxX = cardRect.width - btnRect.width - 20;
+      const maxY = 130 - btnRect.height;
 
-    const maxX = cardRect.width - btnRect.width - 20;
-    const maxY = 130 - btnRect.height;
-
-    noBtn.style.left = Math.random() * maxX + "px";
-    noBtn.style.top = Math.random() * maxY + "px";
-  }
-
-  noBtn.addEventListener("mouseover", moveNoButton);
-  noBtn.addEventListener("touchstart", moveNoButton);
-  noBtn.addEventListener("click", moveNoButton);
-
-  yesBtn.addEventListener("click", () => {
-    questionBox.style.display = "none";
-    resultBox.style.display = "block";
-
-    for (let i = 0; i < 25; i++) {
-      createHeart();
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
     }
 
-    if (alreadySent) return;
-    alreadySent = true;
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
 
-    sentStatus.textContent = "Sending email...";
+    yesBtn.addEventListener("click", () => {
+      questionBox.style.display = "none";
+      resultBox.style.display = "block";
 
-    emailjs.send(
-      "service_reumgwt",
-      "template_cctxy3o",
-      {
-        message: "She pressed YES 💗",
-        answer: "YES",
-        date: new Date().toLocaleString(),
-        page: window.location.href
+      for (let i = 0; i < 25; i++) {
+        createHeart();
       }
-    )
-    .then(function(response) {
-      console.log("SUCCESS!", response);
-      sentStatus.textContent = "💌 Email notification sent!";
-    })
-    .catch(function(error) {
-      console.error("EmailJS Error:", error);
-      sentStatus.textContent = "❌ Email notification failed";
 
-      alert(
-        "Status: " + error.status +
-        "\nMessage: " + error.text
-      );
+      if (alreadySent) return;
+      alreadySent = true;
+
+      emailjs.send(
+        "service_reumgwt",
+        "template_cctxy3o",
+        {
+          message: "She pressed YES 💗",
+          answer: "YES",
+          date: new Date().toLocaleString(),
+          page: window.location.href
+        }
+      )
+      .then(function(response) {
+        console.log("Email sent successfully", response);
+      })
+      .catch(function(error) {
+        console.error("EmailJS Error:", error);
+        alert("Email failed: " + error.text);
+      });
     });
-  });
 
-  function createHeart() {
-    const heart = document.createElement("div");
-    heart.className = "hearts";
-    heart.innerHTML = "💗";
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "hearts";
+      heart.innerHTML = "💗";
 
-    heart.style.left = Math.random() * window.innerWidth + "px";
-    heart.style.top = window.innerHeight - 80 + "px";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = window.innerHeight - 80 + "px";
 
-    document.body.appendChild(heart);
+      document.body.appendChild(heart);
 
-    setTimeout(() => {
-      heart.remove();
-    }, 2500);
-  }
-</script>
+      setTimeout(() => {
+        heart.remove();
+      }, 2500);
+    }
+  </script>
 </body>
 </html>
