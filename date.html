@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Date Invite</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #fff5fa);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      width: 360px;
+      min-height: 420px;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(15px);
+      border-radius: 35px;
+      box-shadow: 0 25px 60px rgba(214, 20, 92, 0.18);
+      padding: 40px 25px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flower {
+      position: absolute;
+      color: #e91e63;
+      font-size: 22px;
+      animation: float 3s infinite ease-in-out;
+    }
+
+    .f1 { top: 25px; left: 25px; }
+    .f2 { top: 80px; right: 28px; }
+    .f3 { bottom: 60px; left: 35px; }
+    .f4 { bottom: 35px; right: 35px; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .cat {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 28px;
+      border-radius: 50%;
+      background: #ffe0ec;
+      border: 4px solid #d81b60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 55px;
+    }
+
+    h1 {
+      color: #9b1747;
+      font-size: 24px;
+      line-height: 1.35;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      height: 130px;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.25s;
+    }
+
+    #yesBtn {
+      width: 190px;
+      height: 55px;
+      border-radius: 30px;
+      background: #d91b63;
+      color: white;
+      font-size: 18px;
+      box-shadow: 0 10px 25px rgba(217, 27, 99, 0.3);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      position: absolute;
+      left: 120px;
+      top: 75px;
+      padding: 12px 26px;
+      border-radius: 25px;
+      background: white;
+      color: #555;
+      font-size: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .small-text {
+      color: #9b1747;
+      font-size: 13px;
+      opacity: 0.8;
+      margin-top: 10px;
+    }
+
+    .result {
+      display: none;
+      animation: pop 0.4s ease;
+    }
+
+    .result h2 {
+      color: #d91b63;
+      font-size: 25px;
+      margin: 20px 0 12px;
+    }
+
+    .result p {
+      color: #7b1b42;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .sent {
+      margin-top: 18px;
+      background: #fff0f6;
+      color: #d91b63;
+      padding: 12px 18px;
+      border-radius: 18px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .hearts {
+      position: fixed;
+      font-size: 26px;
+      animation: fly 2.5s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fly {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-180px) scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .card {
+        width: calc(100vw - 32px);
+        min-height: 420px;
+        padding: 36px 20px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      #yesBtn {
+        width: 175px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card" id="card">
+    <span class="flower f1">🌸</span>
+    <span class="flower f2">💕</span>
+    <span class="flower f3">🌷</span>
+    <span class="flower f4">✨</span>
+
+    <div class="question" id="questionBox">
+      <div class="cat">🐱</div>
+      <h1>Надтай болзоонд явах уу? 🌸</h1>
+
+      <div class="buttons">
+        <button id="yesBtn">ТИЙМ</button>
+        <button id="noBtn">үгүй... 🙈</button>
+      </div>
+
+      <p class="small-text">*Үгүй товч даруулахгүй шүү 😆</p>
+    </div>
+
+    <div class="result" id="resultBox">
+      <div class="cat">😻</div>
+      <h2>Тиймэээ 💗</h2>
+      <p>Бэлэн байгаарай, би очиж чамайг авна аа 😌</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+  emailjs.init({
+    publicKey: "PTH8cM57Au93ULNgA"
+  });
+
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const questionBox = document.getElementById("questionBox");
+  const resultBox = document.getElementById("resultBox");
+  const card = document.getElementById("card");
+  const sentStatus = document.getElementById("sentStatus");
+
+  let alreadySent = false;
+
+  function moveNoButton() {
+    const cardRect = card.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+
+    const maxX = cardRect.width - btnRect.width - 20;
+    const maxY = 130 - btnRect.height;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+  }
+
+  noBtn.addEventListener("mouseover", moveNoButton);
+  noBtn.addEventListener("touchstart", moveNoButton);
+  noBtn.addEventListener("click", moveNoButton);
+
+  yesBtn.addEventListener("click", () => {
+    questionBox.style.display = "none";
+    resultBox.style.display = "block";
+
+    for (let i = 0; i < 25; i++) {
+      createHeart();
+    }
+
+    if (alreadySent) return;
+    alreadySent = true;
+
+    sentStatus.textContent = "Sending email...";
+
+    emailjs.send(
+      "service_reumgwt",
+      "template_cctxy3o",
+      {
+        message: "She pressed YES 💗",
+        answer: "YES",
+        date: new Date().toLocaleString(),
+        page: window.location.href
+      }
+    )
+    .then(function(response) {
+      console.log("SUCCESS!", response);
+      sentStatus.textContent = "💌 Email notification sent!";
+    })
+    .catch(function(error) {
+      console.error("EmailJS Error:", error);
+      sentStatus.textContent = "❌ Email notification failed";
+
+      alert(
+        "Status: " + error.status +
+        "\nMessage: " + error.text
+      );
+    });
+  });
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "hearts";
+    heart.innerHTML = "💗";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = window.innerHeight - 80 + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 2500);
+  }
+</script>
+</body>
+</html>
